@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+Category: reporting, utilities
+"""
+"""
 Dashboard/report generation utilities split from reporting.py
 """
 def generate_dashboard(templates, relevant_categories, parse_template):

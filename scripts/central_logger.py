@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+Category: utilities, logging
+"""
+"""
 Centralized logger for all SmartAIPlatform scripts.
 """
 import logging

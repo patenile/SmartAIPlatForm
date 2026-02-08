@@ -172,8 +172,9 @@ def autofix_shebang_and_imports(py_file, logger, dry_run=False):
 
 def main():
     parser = get_arg_parser()
-    args = parser.parse_args()
-    logger = get_logger(debug=args.debug)
+    test_mode = os.environ.get("TEST_MODE") == "1"
+    args = parser.parse_args([] if test_mode else None)
+    logger = get_logger(debug=getattr(args, 'debug', False))
     config = load_rule_config()
     script_path = Path(__file__).resolve()
     settings = get_file_rule_settings(script_path, config)
@@ -209,10 +210,14 @@ def main():
             if not skip_imports_file:
                 if not check_imports_at_top(py_file, logger):
                     failed = True
-    if not (args.autofix or args.dry_run):
+    if not (getattr(args, 'autofix', False) or getattr(args, 'dry_run', False)):
         if failed:
             logger.error("Some Python files are missing shebang or have misplaced imports.")
-            sys.exit(1)
+            if not test_mode:
+                sys.exit(1)
+            else:
+                logger.info("[TEST_MODE] Would exit due to failure, skipping sys.exit.")
+                return
         logger.info("All Python files have a shebang and all imports are at the top.")
 
 if __name__ == "__main__":

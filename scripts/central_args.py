@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+Category: utilities, cli
+"""
+"""
 Centralized argument parser for all SmartAIPlatform scripts.
 """
 import argparse
