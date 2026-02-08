@@ -33,7 +33,6 @@ def prompt(msg, default=None):
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--dry-run', action='store_true', help='Show changes but do not write files')
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     config = load_rule_config()

@@ -33,7 +33,6 @@ def load_violations():
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--report', action='store_true', help='Show rule adoption analytics')
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     mapping = load_json(RULE_MAPPING_PATH)

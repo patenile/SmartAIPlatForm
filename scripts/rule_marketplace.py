@@ -48,7 +48,6 @@ def publish_rule(rule_name):
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--list', action='store_true', help='List rules in registry')
     parser.add_argument('--import-rule', type=str, help='Import rule from registry')
     parser.add_argument('--publish-rule', type=str, help='Publish rule to registry')
     args = parser.parse_args()

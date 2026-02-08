@@ -125,6 +125,20 @@ jobs:
           source .venv/bin/activate
           pip install -r requirements.txt
           pip install black flake8 pylint isort mypy bandit pytest pytest-cov autoflake mutmut vulture
+      - name: Check module test coverage (automation)
+        run: |
+          source .venv/bin/activate
+          python scripts/check_module_test_coverage.py
+        continue-on-error: false
+        # Reports will be saved in docs/testing/module_coverage_report.md and .html
+      - name: Enforce coverage threshold/block merge
+        run: |
+          if grep -q "**Missing categories:**" docs/testing/module_coverage_report.md; then
+            echo "Module test coverage threshold not met. Blocking merge."
+            exit 1
+          else
+            echo "Module test coverage threshold met."
+          fi
       - name: Run black (formatting)
         run: |
           source .venv/bin/activate

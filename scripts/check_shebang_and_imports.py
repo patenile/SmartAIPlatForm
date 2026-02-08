@@ -157,8 +157,6 @@ def autofix_shebang_and_imports(py_file, logger, dry_run=False):
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--autofix', action='store_true', help='Auto-fix shebang/import grouping')
-    parser.add_argument('--dry-run', action='store_true', help='Preview auto-fix changes')
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     config = load_rule_config()

@@ -14,8 +14,6 @@ from scripts.rule_config import load_rule_config, get_file_rule_settings, is_rul
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--autofix', action='store_true', help='Auto-fix missing onboarding essentials')
-    parser.add_argument('--dry-run', action='store_true', help='Preview auto-fix changes')
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     config = load_rule_config()
