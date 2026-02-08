@@ -65,7 +65,6 @@ def prompt(msg, default=None):
 def main():
     parser = get_arg_parser()
     parser.add_argument('--name', type=str, help='Rule name (snake_case)')
-    parser.add_argument('--category', type=str, default='custom', help='Rule category')
     parser.add_argument('--description', type=str, help='Rule description')
     parser.add_argument('--no-test', action='store_true', help='Skip test stub generation')
     parser.add_argument('--no-doc', action='store_true', help='Skip doc stub generation')

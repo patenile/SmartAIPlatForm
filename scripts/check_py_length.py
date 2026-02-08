@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from scripts.rule_config import load_rule_config, get_file_rule_settings, is_rule_suppressed
 from scripts.central_logger import get_logger
 from scripts.central_args import get_arg_parser
+print ("Running check_py_length.py with Python version: file= {} {}.{}.{}".format(__file__, sys.version_info.major, sys.version_info.minor, sys.version_info.micro))
 
 TOLERANCE = 0.10  # 10% tolerance for file length
 def print_rule_and_fix(logger):
@@ -78,9 +79,9 @@ def autofix_py_length(py_file, logger, max_lines=350, dry_run=False):
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--autofix', action='store_true', help='Auto-fix file length by splitting')
-    parser.add_argument('--dry-run', action='store_true', help='Preview auto-fix changes')
+    print("Category: in main before custom add_argument parser = {}".format(parser))
     args = parser.parse_args()
+    print("Category: in main after parse_args parser = {}".format(args))
     logger = get_logger(debug=args.debug)
     config = load_rule_config()
     script_path = pathlib.Path(__file__).resolve()

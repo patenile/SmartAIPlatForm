@@ -33,8 +33,6 @@ def print_rule_and_fix(logger):
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--autofix', action='store_true', help='Auto-fix .env location issues')
-    parser.add_argument('--dry-run', action='store_true', help='Preview auto-fix changes')
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     config = load_rule_config()

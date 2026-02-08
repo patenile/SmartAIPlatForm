@@ -37,7 +37,6 @@ def save_rule_mapping(mapping):
 def main():
     parser = get_arg_parser()
     parser.add_argument('--set', nargs=3, metavar=('RULE', 'SEVERITY', 'ENFORCEMENT'), help='Set severity and enforcement for a rule')
-    parser.add_argument('--list', action='store_true', help='List all rules with severity and enforcement')
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     mapping = load_rule_mapping()

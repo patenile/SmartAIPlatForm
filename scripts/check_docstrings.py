@@ -39,8 +39,6 @@ def main():
 if __name__ == "__main__":
     def main():
         parser = get_arg_parser()
-        parser.add_argument('--autofix', action='store_true', help='Auto-fix missing docstrings (stub)')
-        parser.add_argument('--dry-run', action='store_true', help='Preview auto-fix changes')
         args = parser.parse_args()
         logger = get_logger(debug=args.debug)
         config = load_rule_config()

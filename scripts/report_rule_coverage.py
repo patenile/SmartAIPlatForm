@@ -29,7 +29,6 @@ RULE_SCRIPTS = [
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--report', type=str, default="markdown", choices=["markdown", "plain"], help="Output format")
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     config = load_rule_config()

@@ -26,8 +26,6 @@ def print_rule_and_fix(logger):
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--autofix', action='store_true', help='Auto-fix missing dependencies in requirements.txt')
-    parser.add_argument('--dry-run', action='store_true', help='Preview auto-fix changes')
     parser.add_argument('--requirements', type=str, help='Path to requirements.txt (overrides env REQUIREMENTS_PATH)')
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)

@@ -112,14 +112,6 @@ def print_full_failures(results, logger):
 def main():
     parser = get_arg_parser()
     parser.description = "Run all or selected rule checks."
-    parser.add_argument('--all', action='store_true', help='Run all check scripts (default)')
-    parser.add_argument('--category', type=str, help='Run all checks in a category')
-    parser.add_argument('--script', type=str, help='Run a specific script by name')
-    parser.add_argument('--list', action='store_true', help='List available categories and scripts')
-    parser.add_argument('--report', type=str, choices=["table", "markdown", "html", "plain"], default="table", help='Report format')
-    parser.add_argument('--parallel', action='store_true', help='Run checks in parallel')
-    parser.add_argument('--autofix', action='store_true', help='Pass --autofix to all rule scripts')
-    parser.add_argument('--dry-run', action='store_true', help='Pass --dry-run to all rule scripts')
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     try:

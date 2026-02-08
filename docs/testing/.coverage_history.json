@@ -1,0 +1,211 @@
+[
+  {
+    "timestamp": "2026-02-08T17:11:41.651112",
+    "modules": [
+      {
+        "module": "Unknown",
+        "missing": [
+          "Output and Reporting"
+        ],
+        "excluded": [
+          [
+            "Internationalization",
+            "Not relevant for this module"
+          ]
+        ],
+        "malformed": [
+          [
+            17,
+            "| Category | Status | Notes/Exclusion Reason |",
+            "Malformed checklist entry"
+          ],
+          [
+            18,
+            "|----------|--------|-----------------------|",
+            "Malformed checklist entry"
+          ],
+          [
+            19,
+            "| CLI Argument Coverage |  |  |",
+            "Invalid status"
+          ],
+          [
+            20,
+            "| Output and Reporting |  |  |",
+            "Invalid status"
+          ],
+          [
+            21,
+            "| Integration with Rule Scripts |  |  |",
+            "Invalid status"
+          ],
+          [
+            22,
+            "| Error Handling |  |  |",
+            "Invalid status"
+          ],
+          [
+            23,
+            "| Parallel Execution |  |  |",
+            "Invalid status"
+          ],
+          [
+            24,
+            "| Edge Cases |  |  |",
+            "Invalid status"
+          ],
+          [
+            25,
+            "| Automation and CI Integration |  |  |",
+            "Invalid status"
+          ],
+          [
+            26,
+            "| Documentation and Help |  |  |",
+            "Invalid status"
+          ],
+          [
+            27,
+            "| Resource Limits |  |  |",
+            "Invalid status"
+          ],
+          [
+            28,
+            "| Permission and Access |  |  |",
+            "Invalid status"
+          ],
+          [
+            29,
+            "| Environment Variability |  |  |",
+            "Invalid status"
+          ],
+          [
+            30,
+            "| Logging and Audit |  |  |",
+            "Invalid status"
+          ],
+          [
+            31,
+            "| Internationalization |  |  |",
+            "Invalid status"
+          ],
+          [
+            32,
+            "| Regression and Upgrade |  |  |",
+            "Invalid status"
+          ],
+          [
+            33,
+            "| User Experience |  |  |",
+            "Invalid status"
+          ],
+          [
+            34,
+            "| Security |  |  |",
+            "Invalid status"
+          ],
+          [
+            35,
+            "| Custom Configurations |  |  |",
+            "Invalid status"
+          ],
+          [
+            36,
+            "| Advanced and Specialized Coverage |  |  |",
+            "Invalid status"
+          ],
+          [
+            37,
+            "| Automation and Setup Tests |  |  |",
+            "Invalid status"
+          ],
+          [
+            38,
+            "| Resilience and Future-Proofing Tests |  |  |",
+            "Invalid status"
+          ],
+          [
+            39,
+            "| Rare and Complex Scenario Tests |  |  |",
+            "Invalid status"
+          ],
+          [
+            40,
+            "| Security, Safety, Maintainability, and Scalability Tests |  |  |",
+            "Invalid status"
+          ],
+          [
+            45,
+            "| Category | Status | Notes/Exclusion Reason |",
+            "Malformed checklist entry"
+          ],
+          [
+            46,
+            "|----------|--------|-----------------------|",
+            "Malformed checklist entry"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-02-08T18:09:11.388006",
+    "modules": [
+      {
+        "module": "Unknown",
+        "missing": [
+          "CLI Argument Coverage",
+          "Output and Reporting",
+          "Integration with Rule Scripts",
+          "Error Handling",
+          "Parallel Execution",
+          "Edge Cases",
+          "Automation and CI Integration",
+          "Documentation and Help",
+          "Resource Limits",
+          "Permission and Access",
+          "Environment Variability",
+          "Logging and Audit",
+          "Internationalization",
+          "Regression and Upgrade",
+          "User Experience",
+          "Security",
+          "Custom Configurations",
+          "Advanced and Specialized Coverage",
+          "Automation and Setup Tests",
+          "Resilience and Future-Proofing Tests",
+          "Rare and Complex Scenario Tests",
+          "Security, Safety, Maintainability, and Scalability Tests"
+        ],
+        "excluded": [
+          [
+            "Output and Reporting",
+            "To be implemented"
+          ]
+        ],
+        "malformed": [
+          [
+            17,
+            "| Category | Status | Notes/Exclusion Reason |",
+            "Malformed checklist entry"
+          ],
+          [
+            18,
+            "|----------|--------|-----------------------|",
+            "Malformed checklist entry"
+          ],
+          [
+            45,
+            "| Category | Status | Notes/Exclusion Reason |",
+            "Malformed checklist entry"
+          ],
+          [
+            46,
+            "|----------|--------|-----------------------|",
+            "Malformed checklist entry"
+          ]
+        ]
+      }
+    ]
+  }
+]
