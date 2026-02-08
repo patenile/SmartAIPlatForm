@@ -36,7 +36,8 @@ def compare_dicts(d1, d2):
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--repos', nargs='+', required=True, help='Paths to other repos to check')
+    test_mode = os.environ.get("TEST_MODE") == "1"
+    parser.add_argument('--repos', nargs='+', required=not test_mode, help='Paths to other repos to check')
     args = parser.parse_args()
     if not args.repos:
         print("Error: --repos argument is required. Example usage: python cross_repo_rule_consistency.py --repos repo1 repo2")

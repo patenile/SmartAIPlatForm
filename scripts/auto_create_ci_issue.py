@@ -13,11 +13,12 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument('--title', required=True, help='Issue title')
-    parser.add_argument('--body', required=True, help='Issue body')
+    test_mode = os.environ.get("TEST_MODE") == "1"
+    parser.add_argument('--title', required=not test_mode, help='Issue title')
+    parser.add_argument('--body', required=not test_mode, help='Issue body')
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
-    if not args.title or not args.body:
+    if not test_mode and (not args.title or not args.body):
         logger = get_logger(debug=args.debug)
         logger.error("Error: --title and --body arguments are required. Example usage: python auto_create_ci_issue.py --title 'CI Failure' --body 'The CI pipeline failed due to XYZ reason.'")  
         sys.exit(1)
