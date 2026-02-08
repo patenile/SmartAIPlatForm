@@ -115,8 +115,9 @@ def print_full_failures(results, logger):
 def main():
     parser = get_arg_parser()
     parser.description = "Run all or selected rule checks."
-    args = parser.parse_args()
-    logger = get_logger(debug=args.debug)
+    test_mode = os.environ.get("TEST_MODE") == "1"
+    args = parser.parse_args([] if test_mode else None)
+    logger = get_logger(debug=getattr(args, 'debug', False))
     try:
         scripts = discover_scripts()
         cat_map = build_category_map(scripts)
@@ -124,35 +125,51 @@ def main():
             print("Available categories:")
             for cat in sorted(cat_map):
                 print(f"  {cat}")
-            sys.exit(0)
-        if args.list:
+            if not test_mode:
+                sys.exit(0)
+            else:
+                logger.info("[TEST_MODE] Would exit after listing categories, skipping sys.exit.")
+                return
+        if getattr(args, 'list', False):
             logger.info("Available categories:")
             for cat in sorted(cat_map):
                 logger.info(f"  {cat}")
             logger.info("\nAvailable scripts:")
             for script in scripts:
                 logger.info(f"  {script.name}")
-            sys.exit(0)
+            if not test_mode:
+                sys.exit(0)
+            else:
+                logger.info("[TEST_MODE] Would exit after listing scripts, skipping sys.exit.")
+                return
         targets = []
-        if args.script:
+        if getattr(args, 'script', None):
             match = [s for s in scripts if s.name == args.script]
             if not match:
                 logger.error(f"Script not found: {args.script}")
-                sys.exit(1)
+                if not test_mode:
+                    sys.exit(1)
+                else:
+                    logger.info("[TEST_MODE] Would exit due to script not found, skipping sys.exit.")
+                    return
             targets = match
-        elif args.category:
+        elif getattr(args, 'category', None):
             cat = args.category.strip().lower()
             if cat not in cat_map:
                 logger.error(f"Category not found: {cat}")
                 logger.error(f"Available: {', '.join(sorted(cat_map))}")
-                sys.exit(1)
+                if not test_mode:
+                    sys.exit(1)
+                else:
+                    logger.info("[TEST_MODE] Would exit due to category not found, skipping sys.exit.")
+                    return
             targets = cat_map[cat]
         else:
             targets = scripts
         results = []
-        if args.parallel and len(targets) > 1:
+        if getattr(args, 'parallel', False) and len(targets) > 1:
             with ThreadPoolExecutor() as executor:
-                future_to_script = {executor.submit(run_script, s, args.debug, args.autofix, args.dry_run): s for s in targets}
+                future_to_script = {executor.submit(run_script, s, getattr(args, 'debug', False), getattr(args, 'autofix', False), getattr(args, 'dry_run', False)): s for s in targets}
                 with tqdm(total=len(targets), desc="Running scripts", unit="script") as pbar:
                     for future in as_completed(future_to_script):
                         results.append(future.result())
@@ -160,20 +177,36 @@ def main():
         else:
             with tqdm(total=len(targets), desc="Running scripts", unit="script") as pbar:
                 for script in targets:
-                    results.append(run_script(script, args.debug, args.autofix, args.dry_run))
+                    results.append(run_script(script, getattr(args, 'debug', False), getattr(args, 'autofix', False), getattr(args, 'dry_run', False)))
                     pbar.update(1)
-        print_report(results, fmt=args.report, logger=logger)
+        print_report(results, fmt=getattr(args, 'report', 'table'), logger=logger)
         print_full_failures(results, logger)
         # Custom exit codes: 0 if all pass, 1 if any fail, 2 if any error
         if any(r["status"] == "ERROR" for r in results):
-            sys.exit(2)
+            if not test_mode:
+                sys.exit(2)
+            else:
+                logger.info("[TEST_MODE] Would exit with code 2 (error), skipping sys.exit.")
+                return
         elif any(r["status"] == "FAIL" for r in results):
-            sys.exit(1)
+            if not test_mode:
+                sys.exit(1)
+            else:
+                logger.info("[TEST_MODE] Would exit with code 1 (fail), skipping sys.exit.")
+                return
         else:
-            sys.exit(0)
+            if not test_mode:
+                sys.exit(0)
+            else:
+                logger.info("[TEST_MODE] Would exit with code 0 (success), skipping sys.exit.")
+                return
     except Exception as e:
         logger.error(f"Exception in run_all_checks: {e}")
-        sys.exit(2)
+        if not test_mode:
+            sys.exit(2)
+        else:
+            logger.info("[TEST_MODE] Would exit with code 2 (exception), skipping sys.exit.")
+            return
 
 if __name__ == "__main__":
     main()

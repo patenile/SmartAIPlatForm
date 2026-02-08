@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+"""
+Category: analytics, reporting
+"""
 import json
 import datetime
 

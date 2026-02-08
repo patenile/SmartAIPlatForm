@@ -5,24 +5,53 @@ A generic, modular, and automation-ready platform for rapid application developm
 
 ## Quick Start
 1. Copy `.env.example` to `.env` and fill in required values.
-2. Install dependencies:
+2. For unified onboarding and all-in-one checks, run:
+   ```sh
+   python scripts/dev_env.py
+   ```
+   This will set up your virtual environment, install dependencies, run all checks, tests, and linting, and provide actionable feedback.
+3. (Alternative/manual) Install dependencies:
    ```sh
    pip install -r requirements.txt
    ```
-3. Set up environment:
+4. Set up environment:
    ```sh
    python scripts/setup_env.py
    ```
-4. Run all checks and tests:
+5. Run all checks and tests:
    ```sh
    pre-commit run --all-files
    pytest
    ```
-5. Build and run with Docker (optional):
+6. Build and run with Docker (optional):
    ```sh
    docker build -t smartaiplatform .
    docker run --env-file .env smartaiplatform
    ```
+## Troubleshooting
+
+**Common Issues:**
+
+- _Missing dependencies or venv errors:_
+   - Run `python scripts/dev_env.py` to diagnose and see all issues in one place. To auto-fix, run the suggested commands manually (e.g., with --autofix or pre-commit).
+   - Ensure you are using Python 3.11+ and have pip installed.
+- _.env or environment variable errors:_
+   - Copy `.env.example` to `.env` and fill in all required values.
+   - See error messages for missing variables and update your `.env` file.
+- _Test or check failures:_
+   - Review the output from `dev_env.py` or CI logs for details.
+   - Use `python scripts/run_all_checks.py --list` to see available checks and categories.
+- _Pre-commit or lint errors:_
+   - Run `pre-commit run --all-files` to auto-fix where possible.
+   - Use `black .` and `isort .` for formatting issues.
+- _Docker build errors:_
+   - Ensure Docker is running and you have the latest version.
+   - Check that `.env` is present and valid.
+- _CI/CD failures:_
+   - Review the GitHub Actions logs for the failed step and error message.
+   - Most issues can be reproduced locally with `python scripts/dev_env.py`.
+
+If you are still stuck, open an issue with the error output and steps to reproduce.
 
 ## Automation & CI/CD
 - All code must pass pre-commit and CI checks before merge.

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+Category: reporting, utilities
+"""
+"""
 Markdown/HTML/PR summary helpers split from reporting.py
 """
 def generate_pr_summary(missing_summary):

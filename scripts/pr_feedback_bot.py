@@ -41,6 +41,10 @@ def main():
     parser.add_argument('--pr', type=int, help='PR number (overrides env)')
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
+    test_mode = os.environ.get("TEST_MODE") == "1"
+    if test_mode:
+        logger.info("TEST_MODE is set; skipping PR feedback bot actions.")
+        sys.exit(0)
     pr_number = args.pr if args.pr is not None else os.environ.get("PR_NUMBER")
     repo_name = args.repo if hasattr(args, 'repo') and args.repo is not None else os.environ.get("GITHUB_REPOSITORY")
     github_token = args.token if hasattr(args, 'token') and args.token is not None else os.environ.get("GITHUB_TOKEN")

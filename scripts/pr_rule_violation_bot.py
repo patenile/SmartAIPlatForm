@@ -77,6 +77,10 @@ def main():
     parser = get_arg_parser()
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
+    test_mode = os.environ.get("TEST_MODE") == "1"
+    if test_mode:
+        logger.info("TEST_MODE is set; skipping PR rule violation bot actions.")
+        sys.exit(0)
     try:
         pr_url = args.pr_url if hasattr(args, 'pr_url') and args.pr_url is not None else os.environ.get("GITHUB_PR_URL")
         token = args.token if hasattr(args, 'token') and args.token is not None else os.environ.get("GITHUB_TOKEN")

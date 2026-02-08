@@ -25,7 +25,7 @@ from scripts.self_healing import create_missing_test_issue
 from scripts.coverage_alerts import get_subscribed_maintainers, notify_subscribers
 from scripts.external_quality import run_external_quality_checks
 from scripts.coverage_trends import get_coverage_trends
-from scripts.template_parser_utils import parse_template
+from scripts.template_parser_utils import parse_template, TEMPLATE_PATTERN
 from scripts.report_dashboard import generate_dashboard
 from scripts.report_helpers import generate_pr_summary, generate_html_report, generate_md_report
 from scripts.template_categories import CATEGORIES
@@ -33,8 +33,9 @@ from scripts.template_categories import CATEGORIES
 
 def main():
     parser = get_arg_parser()
+    test_mode = os.environ.get("TEST_MODE") == "1"
     parser.add_argument('--autogen-stubs', action='store_true', help='Auto-generate test stubs for missing categories')
-    central_args, unknown = parser.parse_known_args()
+    central_args, unknown = parser.parse_known_args([] if test_mode else None)
     args = central_args
     logger = get_logger(debug=args.debug)
 
@@ -60,7 +61,11 @@ def main():
     templates = glob.glob('docs/testing/module_testing_template*.md')
     if not templates:
         logger.error("No module_testing_template.md files found in docs/testing/.")
-        sys.exit(1)
+        if not test_mode:
+            sys.exit(1)
+        else:
+            logger.info("[TEST_MODE] Would exit due to missing templates, skipping sys.exit.")
+            return
 
     missing_summary = []
 

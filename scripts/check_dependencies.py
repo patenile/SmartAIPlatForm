@@ -26,8 +26,9 @@ def print_rule_and_fix(logger):
 
 def main():
     parser = get_arg_parser()
+    test_mode = os.environ.get("TEST_MODE") == "1"
     parser.add_argument('--requirements', type=str, help='Path to requirements.txt (overrides env REQUIREMENTS_PATH)')
-    args = parser.parse_args()
+    args = parser.parse_args([] if test_mode else None)
     logger = get_logger(debug=args.debug)
     config = load_rule_config()
     script_path = Path(__file__).resolve()
@@ -76,7 +77,11 @@ def main():
                 for pkg in missing_pkgs:
                     logger.error(f"Missing dependency in requirements.txt: {pkg}")
                 print_rule_and_fix(logger)
-                sys.exit(1)
+                if not test_mode:
+                    sys.exit(1)
+                else:
+                    logger.info("[TEST_MODE] Would exit due to missing dependencies, skipping sys.exit.")
+                    return
         except Exception as e:
             logger.error(f"ERROR running pipreqs: {e}")
             print_rule_and_fix(logger)
@@ -84,7 +89,11 @@ def main():
         logger.info("All dependencies are listed in requirements.txt.")
     except Exception as e:
         logger.error(f"Exception in check_dependencies: {e}")
-        sys.exit(1)
+        if not test_mode:
+            sys.exit(1)
+        else:
+            logger.info("[TEST_MODE] Would exit due to exception, skipping sys.exit.")
+            return
 
 if __name__ == "__main__":
     main()

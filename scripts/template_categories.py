@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+Category: utilities, parsing
+"""
+"""
 Category definitions/constants split from template_parser.py
 """
 CATEGORIES = [

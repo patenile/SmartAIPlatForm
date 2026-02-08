@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+"""
+Category: testing, utilities
+"""
 import glob
 
 # Supported language patterns
