@@ -8,7 +8,7 @@
 
 ## Historical Coverage Trends
 
-Not enough data for trend analysis.
+2026-02-08T18:09:11.388006: Missing categories changed by 21 (current: 22, previous: 1)
 ## Module: Unknown
 
 

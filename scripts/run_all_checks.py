@@ -19,6 +19,9 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from tabulate import tabulate
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+# Progress bar
+from tqdm import tqdm
+
 from scripts.central_logger import get_logger
 from scripts.central_args import get_arg_parser
 
@@ -150,11 +153,15 @@ def main():
         if args.parallel and len(targets) > 1:
             with ThreadPoolExecutor() as executor:
                 future_to_script = {executor.submit(run_script, s, args.debug, args.autofix, args.dry_run): s for s in targets}
-                for future in as_completed(future_to_script):
-                    results.append(future.result())
+                with tqdm(total=len(targets), desc="Running scripts", unit="script") as pbar:
+                    for future in as_completed(future_to_script):
+                        results.append(future.result())
+                        pbar.update(1)
         else:
-            for script in targets:
-                results.append(run_script(script, args.debug, args.autofix, args.dry_run))
+            with tqdm(total=len(targets), desc="Running scripts", unit="script") as pbar:
+                for script in targets:
+                    results.append(run_script(script, args.debug, args.autofix, args.dry_run))
+                    pbar.update(1)
         print_report(results, fmt=args.report, logger=logger)
         print_full_failures(results, logger)
         # Custom exit codes: 0 if all pass, 1 if any fail, 2 if any error

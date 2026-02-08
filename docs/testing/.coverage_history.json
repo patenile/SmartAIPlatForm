@@ -207,5 +207,65 @@
         ]
       }
     ]
+  },
+  {
+    "timestamp": "2026-02-08T18:29:29.923099",
+    "modules": [
+      {
+        "module": "Unknown",
+        "missing": [
+          "CLI Argument Coverage",
+          "Output and Reporting",
+          "Integration with Rule Scripts",
+          "Error Handling",
+          "Parallel Execution",
+          "Edge Cases",
+          "Automation and CI Integration",
+          "Documentation and Help",
+          "Resource Limits",
+          "Permission and Access",
+          "Environment Variability",
+          "Logging and Audit",
+          "Internationalization",
+          "Regression and Upgrade",
+          "User Experience",
+          "Security",
+          "Custom Configurations",
+          "Advanced and Specialized Coverage",
+          "Automation and Setup Tests",
+          "Resilience and Future-Proofing Tests",
+          "Rare and Complex Scenario Tests",
+          "Security, Safety, Maintainability, and Scalability Tests"
+        ],
+        "excluded": [
+          [
+            "Output and Reporting",
+            "To be implemented"
+          ]
+        ],
+        "malformed": [
+          [
+            17,
+            "| Category | Status | Notes/Exclusion Reason |",
+            "Malformed checklist entry"
+          ],
+          [
+            18,
+            "|----------|--------|-----------------------|",
+            "Malformed checklist entry"
+          ],
+          [
+            45,
+            "| Category | Status | Notes/Exclusion Reason |",
+            "Malformed checklist entry"
+          ],
+          [
+            46,
+            "|----------|--------|-----------------------|",
+            "Malformed checklist entry"
+          ]
+        ]
+      }
+    ]
   }
 ]
