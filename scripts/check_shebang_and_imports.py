@@ -79,15 +79,27 @@ def check_imports_at_top(py_file, logger):
             while i < len(lines) and docstring_delim not in lines[i]:
                 i += 1
             i += 1  # skip closing docstring
-        # Allow comments/whitespace between shebang/docstring and imports
+        # Allow comments/whitespace and project_root/sys.path setup between shebang/docstring and imports
+        allowed_setup_patterns = [
+            re.compile(r"^project_root\s*=.*"),
+            re.compile(r"^sys\.path\.insert\(.*\)"),
+            re.compile(r"^import sys"),
+            re.compile(r"^import os"),
+            re.compile(r"^from pathlib import Path"),
+            re.compile(r"^import pathlib"),
+        ]
         while i < len(lines):
-            if lines[i].strip() == '' or lines[i].strip().startswith('#'):
+            line = lines[i]
+            if line.strip() == '' or line.strip().startswith('#'):
                 i += 1
                 continue
-            if lines[i].startswith('import ') or lines[i].startswith('from '):
+            if line.startswith('import ') or line.startswith('from '):
                 break
-            else:
-                break
+            # Allow project_root/sys.path setup lines
+            if any(p.match(line.strip()) for p in allowed_setup_patterns):
+                i += 1
+                continue
+            break
         # Collect all imports
         import_end = i
         while import_end < len(lines):
@@ -102,6 +114,9 @@ def check_imports_at_top(py_file, logger):
         for j, line in enumerate(lines):
             # Ignore comments and blank lines
             if line.strip() == '' or line.strip().startswith('#'):
+                continue
+            # Allow project_root/sys.path setup lines before imports
+            if any(p.match(line.strip()) for p in allowed_setup_patterns):
                 continue
             # If we see class, def, or variable assignment, code has started
             if re.match(r'\s*(class |def |\w+\s*=)', line):

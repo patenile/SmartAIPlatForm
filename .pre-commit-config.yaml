@@ -77,3 +77,9 @@ repos:
         types: [python]
         pass_filenames: false
         args: []
+      - id: restore-env
+        name: Restore .env from backup if missing
+        entry: python scripts/restore_env.py
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -25,11 +25,10 @@ from scripts.self_healing import create_missing_test_issue
 from scripts.coverage_alerts import get_subscribed_maintainers, notify_subscribers
 from scripts.external_quality import run_external_quality_checks
 from scripts.coverage_trends import get_coverage_trends
-from scripts.template_parser import parse_template
-from scripts.reporting import generate_dashboard, generate_pr_summary, generate_html_report, generate_md_report
-
-TEMPLATE_PATTERN = re.compile(r'\|\s*([\w\s,\-/]+)\s*\|\s*([\[\]x~ ]*)\s*\|\s*(.*?)\|')
-from scripts.template_parser import CATEGORIES
+from scripts.template_parser_utils import parse_template
+from scripts.report_dashboard import generate_dashboard
+from scripts.report_helpers import generate_pr_summary, generate_html_report, generate_md_report
+from scripts.template_categories import CATEGORIES
 
 
 def main():

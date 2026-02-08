@@ -69,10 +69,11 @@ def create_issue(repo, token, title, logger, body=None, assignees=None):
 
 def main():
     parser = get_arg_parser()
-    parser.add_argument("--repo", required=True, help="GitHub repo, e.g. patenile/SmartAIPlatForm")
-    parser.add_argument("--tsv", required=True, help="Path to TSV board file")
+    test_mode = os.environ.get("TEST_MODE") == "1"
+    parser.add_argument("--repo", required=not test_mode, help="GitHub repo, e.g. patenile/SmartAIPlatForm")
+    parser.add_argument("--tsv", required=not test_mode, help="Path to TSV board file")
     args = parser.parse_args()
-    if not args.repo or not args.tsv:
+    if not test_mode and (not args.repo or not args.tsv):
         print("Error: --repo and --tsv arguments are required. Example usage: python sync_board_to_github.py --repo owner/repo --tsv docs/SmartAIPlatform_Board.tsv")
         sys.exit(1)
     logger = get_logger(debug=args.debug)

@@ -58,3 +58,7 @@ Community-contributed templates/plugins			Todo
 Documentation/guides for platform extension			Todo
 Onboarding flows and validation for user input			Todo
 IDE integration for real-time feedback	Enhancement	Backlog	Integrate rule engine with VS Code for live diagnostics, code actions, and inline feedback on Python files.	N/A	N/A	N/A
+Refactor reporting.py for modular dashboard/report helpers		Todo								
+Refactor template_parser.py for reusable parsing logic and category constants		Todo								
+Refactor run_all_checks.py for modular script discovery, category mapping, and parallel execution		Todo								
+Update check_module_test_coverage.py to use new imports from refactored reporting/template_parser modules		Todo
