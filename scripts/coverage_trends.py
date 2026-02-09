@@ -8,6 +8,9 @@ import datetime
 def get_coverage_trends(history_path, logger=None):
     if not history_path or not history_path.endswith('.json'):
         return []
+    if logger is None:
+        from scripts.central_logger import get_logger
+        logger = get_logger()
     try:
         with open(history_path, 'r', encoding='utf-8') as f:
             history = json.load(f)

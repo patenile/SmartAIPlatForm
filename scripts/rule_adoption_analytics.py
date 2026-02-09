@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from collections import Counter
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 
 RULE_MAPPING_PATH = Path(__file__).parent.parent / "rule_mapping.json"
 FILE_OWNERSHIP_PATH = Path(__file__).parent.parent / "file_ownership.json"
@@ -32,7 +32,8 @@ def load_violations():
         return [json.loads(line) for line in f if line.strip()]
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     mapping = load_json(RULE_MAPPING_PATH)

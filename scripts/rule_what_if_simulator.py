@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import os
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 from scripts.rule_config import load_rule_config
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
@@ -31,7 +31,8 @@ def get_py_files(root):
     return sorted([f for f in root.glob('**/*.py') if 'plugins/' not in str(f)])
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     parser.add_argument('--enable', nargs='+', help='Simulate enabling these rules')
     parser.add_argument('--disable', nargs='+', help='Simulate disabling these rules')
     args = parser.parse_args()

@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 import json
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 from scripts.rule_config import load_rule_config, get_file_rule_settings, is_rule_suppressed
 """
 Check for missing dependencies: all imports must be in requirements.txt.
@@ -25,7 +25,8 @@ def print_rule_and_fix(logger):
         logger.info(f"Suggested fix: {rule.get('fix','')}")
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     test_mode = os.environ.get("TEST_MODE") == "1"
     parser.add_argument('--requirements', type=str, help='Path to requirements.txt (overrides env REQUIREMENTS_PATH)')
     args = parser.parse_args([] if test_mode else None)

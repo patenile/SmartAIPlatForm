@@ -8,7 +8,7 @@ import requests
 import json
 from pathlib import Path
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 """
 Script to sync SmartAIPlatform_Board.tsv with GitHub Issues.
@@ -68,7 +68,8 @@ def create_issue(repo, token, title, logger, body=None, assignees=None):
         logger.info(f"Created issue: {title}")
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     test_mode = os.environ.get("TEST_MODE") == "1"
     parser.add_argument("--repo", required=not test_mode, help="GitHub repo, e.g. patenile/SmartAIPlatForm")
     parser.add_argument("--tsv", required=not test_mode, help="Path to TSV board file")

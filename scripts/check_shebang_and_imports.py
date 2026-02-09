@@ -15,7 +15,7 @@ import json
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from scripts.rule_config import load_rule_config, get_file_rule_settings, is_rule_suppressed
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 
 def print_rule_and_fix(rule_key, logger):
     mapping_path = Path(__file__).parent / "rule_mapping.json"
@@ -171,7 +171,8 @@ def autofix_shebang_and_imports(py_file, logger, dry_run=False):
         logger.error(f"Exception in autofix_shebang_and_imports: {e}")
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     test_mode = os.environ.get("TEST_MODE") == "1"
     args = parser.parse_args([] if test_mode else None)
     logger = get_logger(debug=getattr(args, 'debug', False))

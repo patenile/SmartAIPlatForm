@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import os
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 VIOLATION_LOG = Path(__file__).parent.parent / "logs/rule_violations.jsonl"
@@ -26,7 +26,8 @@ def load_violations():
         return [json.loads(line) for line in f if line.strip()]
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     test_mode = os.environ.get("TEST_MODE") == "1"
     parser.add_argument('--enforce', action='store_true', help='Block release if critical rules are violated')
     parser.add_argument('--override', action='store_true', help='Override gate and allow release')
