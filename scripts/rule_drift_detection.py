@@ -14,7 +14,7 @@ from pathlib import Path
 import os
 from datetime import datetime
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 from scripts.notify_slack import send_slack_notification
 from scripts.notify_email import send_email_notification
 
@@ -40,7 +40,8 @@ def save_baseline(data):
         json.dump(data, f, indent=2)
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     parser.add_argument('--update-baseline', action='store_true', help='Update drift baseline to current violations')
     parser.add_argument('--slack', action='store_true', help='Notify via Slack if drift detected')
     parser.add_argument('--email', action='store_true', help='Notify via email if drift detected')

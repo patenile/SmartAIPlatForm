@@ -35,9 +35,19 @@ def main():
     parser = get_arg_parser()
     test_mode = os.environ.get("TEST_MODE") == "1"
     parser.add_argument('--autogen-stubs', action='store_true', help='Auto-generate test stubs for missing categories')
+    parser.add_argument('--module', type=str, required=False, help='Name of the module to check (e.g. run_all_checks)')
     central_args, unknown = parser.parse_known_args([] if test_mode else None)
     args = central_args
+    #print(f"[Module Coverage Check] args: {args}")
     logger = get_logger(debug=args.debug)
+    logger.debug(f"[Module Coverage Check] args: {args}")
+    # Determine module name from CLI (support both --module and default to all if not provided)
+    module = getattr(args, 'module', None)
+    if module:
+        template_path = f'docs/testing/module_testing_template_{module}.md'
+        script_path = f'scripts/{module}.py'
+        logger.info(f"[Module Coverage Check] Using test planning template: {template_path}")
+        logger.info(f"[Module Coverage Check] Using module design: {script_path}")
 
     # Historical analytics/trend tracking
     trend_summary = get_coverage_trends('docs/testing/.coverage_history.json', logger)
@@ -118,6 +128,7 @@ def main():
 
         # Multi-language detection and test mapping (modularized)
         test_category_map = get_test_category_map('tests/', relevant_categories, logger)
+        print("Test Category Map: {}".format(test_category_map))
 
         # Advanced auto-generation of test stubs for missing categories (Python only for now)
         if args.autogen_stubs and missing:
@@ -197,112 +208,11 @@ def main():
         md_report.append("")
     html_report.append("</body></html>")
 
-    if hasattr(args, 'report') and args.report == 'markdown':
-        with open('docs/testing/module_coverage_report.md', 'w', encoding='utf-8') as f:
-            f.write('\n'.join(md_report))
-        logger.info("Markdown report written to docs/testing/module_coverage_report.md")
-    elif hasattr(args, 'report') and args.report == 'html':
-        with open('docs/testing/module_coverage_report.html', 'w', encoding='utf-8') as f:
-            f.write('\n'.join(html_report))
-        logger.info("HTML report written to docs/testing/module_coverage_report.html")
 
-    # Generate advanced coverage dashboard (Markdown)
-    dashboard_path = 'docs/testing/module_coverage_dashboard.md'
-    total_modules = len(templates)
-    dashboard = ["# Module Test Coverage Dashboard\n"]
-    dashboard.append(f"**Generated:** {__import__('datetime').datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-    dashboard.append("| Module | Total Categories | Covered | Missing | Coverage % | Progress |\n|--------|-----------------|---------|--------|------------|----------|")
-    for template in templates:
-        module_name = Path(template).stem.replace('module_testing_template', '').strip('_') or 'Unknown'
-        missing, excluded, malformed = parse_template(template)
-        covered = len([cat for cat in relevant_categories if cat not in missing])
-        total = len(relevant_categories)
-        coverage_pct = 100 * covered / total if total else 0
-        progress_bar = f"{'█' * int(coverage_pct // 5)}{'░' * (20 - int(coverage_pct // 5))}"
-        dashboard.append(f"| {module_name} | {total} | {covered} | {len(missing)} | {coverage_pct:.1f}% | {progress_bar} |")
-    avg_coverage = sum([100 * (len([cat for cat in relevant_categories if cat not in parse_template(t)[0]]) / len(relevant_categories)) for t in templates]) / total_modules if total_modules else 0
-    dashboard.append(f"\n**Average Coverage:** {avg_coverage:.1f}%\n")
-    dashboard.append("\n---\n")
-    dashboard.append("**Legend:**\n- █ = covered\n- ░ = missing\n- Coverage % = (Covered/Total Categories)\n")
-    with open(dashboard_path, 'w', encoding='utf-8') as f:
-        f.write('\n'.join(dashboard))
-    logger.info(f"Coverage dashboard written to {dashboard_path}")
-
-    # Integrate with code review tools: output actionable summary for PR comments
-    pr_summary = []
-    for module, missing in missing_summary:
-        if missing:
-            pr_summary.append(f"Module '{module}' is missing test categories: {', '.join(missing)}")
-    if pr_summary:
-        summary_text = '\n'.join(pr_summary)
-        with open('docs/testing/module_coverage_pr_summary.txt', 'w', encoding='utf-8') as f:
-            f.write(summary_text)
-        logger.info("PR summary for code review tools written to docs/testing/module_coverage_pr_summary.txt")
-
-    # Track historical coverage
-    history_path = 'docs/testing/.coverage_history.json'
-    coverage_snapshot = {
-        'timestamp': __import__('datetime').datetime.utcnow().isoformat(),
-        'modules': []
-    }
-    for template in templates:
-        module_name = Path(template).stem.replace('module_testing_template', '').strip('_') or 'Unknown'
-        missing, excluded, malformed = parse_template(template)
-        coverage_snapshot['modules'].append({
-            'module': module_name,
-            'missing': missing,
-            'excluded': excluded,
-            'malformed': malformed
-        })
-    try:
-        if os.path.exists(history_path):
-            with open(history_path, 'r', encoding='utf-8') as f:
-                history = json.load(f)
-        else:
-            history = []
-        history.append(coverage_snapshot)
-        with open(history_path, 'w', encoding='utf-8') as f:
-            json.dump(history, f, indent=2)
-        logger.info(f"Historical coverage updated: {history_path}")
-    except Exception as e:
-        logger.error(f"Failed to update coverage history: {e}")
-
-    # Alert maintainers for coverage regression
-    regression_alert = False
-    if os.path.exists(history_path):
-        try:
-            with open(history_path, 'r', encoding='utf-8') as f:
-                history = json.load(f)
-            if len(history) > 1:
-                prev = history[-2]
-                curr = history[-1]
-                prev_missing = sum(len(m['missing']) for m in prev['modules'])
-                curr_missing = sum(len(m['missing']) for m in curr['modules'])
-                if curr_missing > prev_missing:
-                    regression_alert = True
-            if regression_alert:
-                subject = "Module Test Coverage Regression Alert"
-                body = f"Coverage regression detected: {curr_missing} missing categories (previous: {prev_missing}). Please investigate."
-                send_email_notification(subject, body)
-                send_slack_notification(body)
-                logger.warning("Coverage regression alert sent to maintainers.")
-        except Exception as e:
-            logger.error(f"Failed to check coverage regression: {e}")
-
-    # Notify maintainers if missing categories found
-    if missing_summary:
-        subject = "Module Test Coverage Alert: Missing Categories"
-        body = "The following modules are missing test categories:\n\n"
-        for module, cats in missing_summary:
-            body += f"Module: {module}\n" + "\n".join([f"- {cat}" for cat in cats]) + "\n\n"
-        send_email_notification(subject, body)
-        send_slack_notification(body)
-        logger.info("Notification sent to maintainers for missing categories.")
-        # Notify subscribed maintainers
-        subscribers = get_subscribed_maintainers()
-        if subscribers:
-            notify_subscribers(subscribers, subject, body, logger)
-            logger.info(f"Coverage alert sent to subscribers: {', '.join(subscribers)}")
+    # Write report (default: markdown)
+    with open('docs/testing/module_coverage_report.md', 'w', encoding='utf-8') as f:
+        f.write('\n'.join(md_report))
+    logger.info("Markdown report written to docs/testing/module_coverage_report.md")
 
 if __name__ == "__main__":
     main()

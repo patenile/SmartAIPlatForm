@@ -12,7 +12,7 @@ import requests
 import json
 import re
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 
 
 def parse_violations(markdown):
@@ -74,7 +74,8 @@ def post_check_run_annotations(token, check_run_id, repo, sha, violations, logge
         logger.info("Updated GitHub Check Run with summary.")
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     test_mode = os.environ.get("TEST_MODE") == "1"

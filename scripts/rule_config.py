@@ -11,11 +11,12 @@ Category: automation
 import os, sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 import yaml
 from pathlib import Path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-parser = get_arg_parser()
+parser_manager = ArgParserManager()
+parser = parser_manager.parser
 args = parser.parse_args()
 logger = get_logger(debug=args.debug)
 

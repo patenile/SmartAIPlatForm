@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 import json
 from pathlib import Path
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 # from scripts.{script_name} import main
 
 RULES_DIR = Path(__file__).parent
@@ -27,7 +27,8 @@ Category: {category}
 """
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     parser.add_argument('--autofix', action='store_true', help='Auto-fix violations')
     parser.add_argument('--dry-run', action='store_true', help='Dry run')
     args = parser.parse_args()
@@ -63,7 +64,8 @@ def prompt(msg, default=None):
     return val if val else default
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     parser.add_argument('--name', type=str, help='Rule name (snake_case)')
     parser.add_argument('--description', type=str, help='Rule description')
     parser.add_argument('--no-test', action='store_true', help='Skip test stub generation')

@@ -15,7 +15,7 @@ from pathlib import Path
 from collections import defaultdict
 import os
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 LOGS_DIR = Path(__file__).parent.parent / "logs"
@@ -41,7 +41,8 @@ def aggregate_performance():
     return {rule: sum(times)/len(times) for rule, times in data.items()}
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     parser.add_argument('--profile', type=str, help='Profile a rule script (by name)')
     parser.add_argument('--aggregate', action='store_true', help='Show aggregated performance report')
     parser.add_argument('--alert-threshold', type=float, default=2.0, help='Alert if rule avg runtime exceeds this (seconds)')

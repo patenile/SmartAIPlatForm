@@ -28,7 +28,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading
 from collections import defaultdict
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 from scripts.report_helpers import generate_html_report, generate_md_report, generate_pr_summary
 from scripts.report_dashboard import generate_dashboard
 
@@ -191,7 +191,8 @@ def build_coverage_reports(results, logger):
     logger.info("Coverage reports and dashboard updated.")
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     parser.add_argument("--max-workers", type=int, default=4, help="Number of parallel workers (default: 4)")
     parser.add_argument("--junit-dir", type=str, default=None, help="Directory to write JUnit XML reports")
     parser.add_argument("--html-dir", type=str, default=None, help="Directory to write HTML reports")

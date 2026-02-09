@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from scripts.central_logger import get_logger
 import os
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 from scripts.rule_config import load_rule_config, save_rule_config
 from scripts.notify_slack import send_slack_notification
 from scripts.notify_email import send_email_notification
@@ -31,7 +31,8 @@ def load_rule_mapping():
     return {}
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     parser.add_argument('--slack', action='store_true', help='Notify via Slack')
     parser.add_argument('--email', action='store_true', help='Notify via email')
     parser.add_argument('--auto-upgrade', action='store_true', help='Auto-upgrade deprecated rules if possible')

@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from statistics import median, mean
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 VIOLATION_LOG = Path(__file__).parent.parent / "logs/rule_violations.jsonl"
@@ -32,7 +32,8 @@ def load_violations():
         return [json.loads(line) for line in f if line.strip()]
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     parser.add_argument('--suggest', action='store_true', help='Suggest optimal thresholds')
     parser.add_argument('--apply', action='store_true', help='Auto-tune and update rule_mapping.json')
     args = parser.parse_args()

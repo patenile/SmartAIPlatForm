@@ -13,7 +13,7 @@ import shutil
 from pathlib import Path
 import os
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 # For demo: use a local directory as the registry
@@ -47,7 +47,8 @@ def publish_rule(rule_name):
     return True, f"Published {rule_name} to registry."
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     parser.add_argument('--import-rule', type=str, help='Import rule from registry')
     parser.add_argument('--publish-rule', type=str, help='Publish rule to registry')
     args = parser.parse_args()

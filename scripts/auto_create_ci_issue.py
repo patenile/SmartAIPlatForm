@@ -4,7 +4,7 @@ import sys, os
 import requests
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 """
 Auto-create a GitHub issue for CI/CD failures (self-healing automation).
 Category: automation
@@ -12,7 +12,8 @@ Category: automation
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     test_mode = os.environ.get("TEST_MODE") == "1"
     parser.add_argument('--title', required=not test_mode, help='Issue title')
     parser.add_argument('--body', required=not test_mode, help='Issue body')

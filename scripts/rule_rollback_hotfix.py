@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 import os
 from scripts.central_logger import get_logger
-from scripts.central_args import get_arg_parser
+from scripts.central_args import ArgParserManager
 from scripts.notify_slack import send_slack_notification
 from scripts.notify_email import send_email_notification
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -35,7 +35,8 @@ def revert_commit(commit):
     git(["revert", "--no-edit", commit])
 
 def main():
-    parser = get_arg_parser()
+    parser_manager = ArgParserManager()
+    parser = parser_manager.parser
     parser.add_argument('--ci-log', type=str, help='Path to CI log file (optional)')
     parser.add_argument('--auto-revert', action='store_true', help='Auto-revert last rule/config change if failure detected')
     parser.add_argument('--notify', action='store_true', help='Notify maintainers on revert')

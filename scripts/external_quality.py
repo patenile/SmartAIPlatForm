@@ -8,6 +8,9 @@ def run_external_quality_checks(logger=None):
         # Example: Snyk
         results['Snyk'] = 'No vulnerabilities found (simulated)'
         # Extend for real API integration as needed
+        if logger is None:
+            from scripts.central_logger import get_logger
+            logger = get_logger()
         if logger:
             logger.info("External quality/compliance checks completed.")
     except Exception as e:

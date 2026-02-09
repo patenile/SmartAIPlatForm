@@ -11,11 +11,10 @@ from email.message import EmailMessage
 from scripts.central_logger import get_logger
 from scripts.central_args import get_arg_parser
 
-parser = get_arg_parser()
-args = parser.parse_args()
-logger = get_logger(debug=args.debug)
-def send_email_notification(subject, body, to_email=None):
+def send_email_notification(subject, body, to_email=None, logger=None):
     """Minimal stub for import compatibility. Sends an email notification if environment is set."""
+    if logger is None:
+        logger = get_logger()
     smtp_server = os.environ.get("SMTP_SERVER")
     smtp_port = int(os.environ.get("SMTP_PORT", "587"))
     smtp_user = os.environ.get("SMTP_USER")
@@ -43,6 +42,8 @@ def send_email_notification(subject, body, to_email=None):
         return False
 
 def main():
+    parser = get_arg_parser()
+    args = parser.parse_args()
     logger = get_logger(debug=args.debug)
     try:
         smtp_server = os.environ.get("SMTP_SERVER")
